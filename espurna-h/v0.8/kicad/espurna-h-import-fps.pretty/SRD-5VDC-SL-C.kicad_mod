@@ -1,0 +1,157 @@
+(footprint "SRD-5VDC-SL-C"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "cc698af9-ce4a-4504-830b-9950e2d3aaa7")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "SRD-5VDC-SL-C"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "50cd65f8-85fc-4886-afd7-37394ca130d2")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ab818af6-c2f6-4ec7-8695-cf952b0e6114")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6bb6d713-62af-47dc-ab21-1c1c4c818dfe")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -9.55 -7.9)
+		(end -9.55 7.9)
+		(stroke
+			(width 0.127)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "afa8d6bf-220a-46fa-b664-cbed2c61365d")
+	)
+	(fp_line
+		(start -9.55 7.9)
+		(end 9.55 7.9)
+		(stroke
+			(width 0.127)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "eaeaefb4-b140-4328-8d4c-04e21654c5a6")
+	)
+	(fp_line
+		(start 9.55 -7.9)
+		(end -9.55 -7.9)
+		(stroke
+			(width 0.127)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "dcaecc64-e595-40cb-a8a1-567cf6a688b3")
+	)
+	(fp_line
+		(start 9.55 7.9)
+		(end 9.55 -7.9)
+		(stroke
+			(width 0.127)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a1092961-e96e-4a5c-9b6f-939c738cb06c")
+	)
+	(pad "CLOSED" thru_hole circle
+		(at -6.275 5.875)
+		(size 1.65 1.65)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(solder_mask_margin 0.0508)
+		(thermal_bridge_angle 0)
+		(uuid "160f23ff-70bf-4e50-a0c4-e6caa05fe469")
+	)
+	(pad "COIL1" thru_hole circle
+		(at 6.275 -5.875)
+		(size 1.65 1.65)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(solder_mask_margin 0.0508)
+		(thermal_bridge_angle 0)
+		(uuid "84c550e7-0cf8-438f-833b-5e6633e71256")
+	)
+	(pad "COIL2" thru_hole circle
+		(at 6.275 5.875)
+		(size 1.65 1.65)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(solder_mask_margin 0.0508)
+		(thermal_bridge_angle 0)
+		(uuid "4bff54b0-2d7d-4fa0-b06b-139e3e4a2eab")
+	)
+	(pad "COMMON" thru_hole circle
+		(at 8.225 0)
+		(size 1.65 1.65)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(solder_mask_margin 0.0508)
+		(thermal_bridge_angle 0)
+		(uuid "72d8c608-287b-4d32-8e1d-2887d64eb0da")
+	)
+	(pad "OPEN" thru_hole circle
+		(at -6.275 -5.875)
+		(size 1.65 1.65)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(solder_mask_margin 0.0508)
+		(thermal_bridge_angle 0)
+		(uuid "ec291678-1b05-43a2-9fe0-9deeef4908cf")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Relay_THT.3dshapes/Relay_SPDT_SANYOU_SRD_Series_Form_C.step"
+		(offset
+			(xyz 8.225 -0.05 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 180)
+		)
+	)
+)
