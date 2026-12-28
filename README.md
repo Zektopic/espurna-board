@@ -2,6 +2,17 @@ View this project on [CADLAB.io](https://cadlab.io/node/890).
 
 # ESPurna Boards
 
+## Versions
+
+| Version | Size | Status |
+|---|---|---|
+| [ESPurna-H v2.0](/espurna-h/v2.0) | 50.0 x 43.2 mm | New, in KiCad. ESP8266 or ESP32-C3, ACS712 for current, capacitive voltage sensing, printed case. **Never built yet** |
+| [ESPurna-H v0.8](/espurna-h/v0.8) | 50.2 x 50.2 mm | The 2017 board, in Eagle and now in KiCad too, with a printed case |
+
+[![ESPurna-H v2.0](/espurna-h/v2.0/images/board-3d.png)](/espurna-h/v2.0)
+
+Both switch 230 V. Read the safety notes in each folder and the disclaimer below before you build one. The rest of this page describes v0.8.
+
 ## ESPurna-H
 
 The ESPurna-H board is a custom ESP8266-based smart wall switch. It's singularity is that it's meant to be embedded into the wall behind a standard wall switch, replacing the mechanic switch with a wifi-enabled smart switch.

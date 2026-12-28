@@ -1,0 +1,182 @@
+(footprint "Relay_SRD_05"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "relay Sanyou SRD series Form C http://www.sanyourelay.ca/public/products/pdf/SRD.pdf")
+	(tags "relay Sanyu SRD form C")
+	(property "Reference" "REF**"
+		(at 8.1 9.2 0)
+		(layer "F.SilkS")
+		(uuid "b26b0b61-9ae8-41a4-b734-d8edc04af823")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Relay_SRD_05"
+		(at 8 -9.6 0)
+		(layer "F.Fab")
+		(uuid "f82845b4-220a-4383-9024-ea5bfc459a0e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4ab4b4a2-053c-4a83-861f-31716dbc983a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "44464988-8d69-4ad3-9dd1-c402b6ae3dce")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -1.3 -7.7)
+		(end 18.3 -7.7)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "27486751-f923-454f-8e45-568528b80421")
+	)
+	(fp_line
+		(start -1.3 7.7)
+		(end -1.3 -7.7)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "2e35d1b7-eeda-4382-a3a4-6739079104a1")
+	)
+	(fp_line
+		(start 18.3 -7.7)
+		(end 18.3 7.7)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "32f17cd6-eef5-4d8b-bd89-7c37fac1c435")
+	)
+	(fp_line
+		(start 18.3 7.7)
+		(end -1.3 7.7)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "aa7d98ef-3a93-4a7d-942c-13c4bce5e112")
+	)
+	(fp_text user "1"
+		(at 0 -2.3 0)
+		(layer "F.Fab")
+		(uuid "f896879a-8a04-4f9e-9958-05bbe8ff4267")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 7.1 0.025 0)
+		(layer "F.Fab")
+		(uuid "63739b03-662a-4e0b-baed-6e097821a50b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 0 0 90)
+		(size 2.5 2.5)
+		(drill 1.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "68a59de9-dcbb-42a5-882f-26193bf735ec")
+	)
+	(pad "2" thru_hole circle
+		(at 1.95 6.05 90)
+		(size 2 2)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "cb56f204-bcd3-4b3d-b037-9a5adf67f48a")
+	)
+	(pad "3" thru_hole circle
+		(at 14.15 6.05 90)
+		(size 2.4 2.4)
+		(drill 1.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "7cd6eb93-e176-40fd-b22f-5dfe9d55f93a")
+	)
+	(pad "4" thru_hole circle
+		(at 14.2 -6 90)
+		(size 2.4 2.4)
+		(drill 1.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "030300a8-a240-4926-8991-25319513086f")
+	)
+	(pad "5" thru_hole circle
+		(at 1.95 -5.95 90)
+		(size 2 2)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "4014e80d-65d4-4100-ab62-0004d92d5a43")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Relay_THT.3dshapes/Relay_SPDT_SANYOU_SRD_Series_Form_C.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+	(fp_rect
+		(start -1.4 -7.8)
+		(end 18.4 7.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+)

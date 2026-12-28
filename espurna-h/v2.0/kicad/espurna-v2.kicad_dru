@@ -1,0 +1,14 @@
+(version 1)
+# Later rules win. LINE and COM are the two ends of the current sensor, so only millivolts sit between them.
+(rule "Mains to mains, copper"
+  (constraint clearance (min 2.5mm))
+  (condition "A.NetClass == 'Mains' && B.NetClass == 'Mains'"))
+(rule "Two ends of the sensor"
+  (constraint clearance (min 0.4mm))
+  (condition "(A.NetName == 'LINE' && B.NetName == 'COM') || (A.NetName == 'COM' && B.NetName == 'LINE')"))
+(rule "Mains to low voltage, through air"
+  (constraint clearance (min 3.3mm))
+  (condition "A.NetClass == 'Mains' && B.NetClass != 'Mains' && A.Type != 'Graphic' && B.Type != 'Graphic' && B.NetName != ''"))
+(rule "Mains to low voltage, over the surface"
+  (constraint creepage (min 4mm))
+  (condition "A.NetClass == 'Mains' && B.NetClass != 'Mains' && B.NetName != ''"))
