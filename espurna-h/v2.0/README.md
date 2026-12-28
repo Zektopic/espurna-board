@@ -4,9 +4,11 @@ A smaller version of the [ESPurna-H v0.8](../v0.8) wall switch, drawn in KiCad 1
 
 > **This board has never been built.** Every check described here was done by software. It switches 230 V, so read [Before it goes near the mains](#before-it-goes-near-the-mains) first.
 
-| ![Top](images/board-top.png) | ![Bottom, ESP8266 fitted](images/board-bottom.png) | ![Bottom, ESP32-C3 fitted](images/board-bottom-c3.png) |
-|:---:|:---:|:---:|
-| Top | Bottom with the ESP-12F | Bottom with the ESP32-C3 |
+| ![With the ESP8266](images/esp8266-3d.png) | ![With the ESP32-C3](images/esp32c3-3d.png) |
+|:---:|:---:|
+| [With the ESP8266](#build-1-esp8266-esp-12f) | [With the ESP32-C3](#build-2-esp32-c3-supermini) |
+
+Both builds use the same bare board and the same case. They differ in the controller and ten small parts, so each has its own circuit and pictures below.
 
 ## What changed from v0.8
 
@@ -39,21 +41,57 @@ Fit one controller, never both. Parts that only the ESP8266 needs have a **white
 | Voltage and current | Take turns on A0, through U6 | Read directly on GPIO3 and GPIO4 |
 | Programming | J2, serial 3.3 V | Its own USB socket |
 
-[The assembly drawing](fab/assembly.pdf) shows the parts to leave off in red. The [parts list](fab/bom.csv) has a "Fit with" column.
-
-**Fitting the ESP32-C3.** It lies flat on the board, component side up, with the USB socket towards the "USB here" arrow. Solder it through its own holes, without pin headers. Pads for the ESP-12F lie under its edges, so put a strip of polyimide tape there first. The board feeds its 3V3 pin. Its 5V pin has a pad but no connection, so USB can't power the relay side.
+[The assembly drawing](fab/assembly.pdf) shows the parts to leave off in red. The [parts list](fab/bom.csv) has a "Fit with" column. The KiCad project holds both builds on one sheet ([PDF](fab/schematic.pdf)).
 
 ![Assembly drawing](images/assembly.png)
 
-### Why a CD4066B, and when it isn't needed
+## Build 1: ESP8266 (ESP-12F)
+
+### Circuit
+
+[![ESP8266 circuit](images/esp8266-circuit.png)](fab/schematic-esp8266.pdf)
+
+[Open as PDF](fab/schematic-esp8266.pdf)
+
+### Board
+
+| ![Top](images/esp8266-top.png) | ![Bottom](images/esp8266-bottom.png) |
+|:---:|:---:|
+| Top | Bottom |
+
+3D file: [`espurna-v2-esp8266.step`](fab/espurna-v2-esp8266.step)
+
+### Why a CD4066B
 
 The ESP8266 has one analog pin. U6 is a set of analog switches that connects either the voltage signal or the current signal to it. That is simpler than adding a converter chip, and gives rougher readings. The CD4066B is specified from 3 V, so 3.3 V is at the low end of its range. A **74HC4066** in the same SO-14 case has the same pins and is the better choice at 3.3 V.
 
-The ESP32-C3 has several analog pins, so it needs no switch.
+## Build 2: ESP32-C3 SuperMini
 
-## Schematic
+### Circuit
 
-[![Schematic](images/schematic.png)](fab/schematic.pdf)
+[![ESP32-C3 circuit](images/esp32c3-circuit.png)](fab/schematic-esp32c3.pdf)
+
+[Open as PDF](fab/schematic-esp32c3.pdf)
+
+The ESP32-C3 has several analog pins, so it needs no analog switch and none of the strapping resistors.
+
+### Board
+
+| ![Top](images/esp32c3-top.png) | ![Bottom](images/esp32c3-bottom.png) |
+|:---:|:---:|
+| Top | Bottom |
+
+3D file: [`espurna-v2-esp32c3.step`](fab/espurna-v2-esp32c3.step)
+
+### Fitting the module
+
+1. Cover the bare ESP-12F pads and the space between them with **polyimide tape**. Leave the twelve U5 pads free. The legs of the USB socket stick out about 0.2 mm under the module and would otherwise touch the ESP-12F pads, one of which is the LED signal.
+2. Lay the module flat, component side up, with the USB socket towards the "USB here" arrow.
+3. Solder it through its own holes, without pin headers. Pins 0, 1, 20 and 21 have no pads and stay free.
+
+The board feeds the module's 3V3 pin. Its 5V pin has a pad but no connection, so USB can't power the relay side.
+
+The 3D model is the ESP32-C3 from [esp32-unified-supermini-kicad](https://github.com/Zektopic/esp32-unified-supermini-kicad). Its pins match this footprint. SuperMini boards from different sellers vary a little, so hold yours against the pads before soldering.
 
 ## How the mains voltage is measured
 
@@ -130,8 +168,11 @@ Do these in order on the first board:
 
 ## Case
 
-| ![Closed](images/case-closed.png) | ![Apart](images/case-exploded.png) | ![Open](images/case-open.png) |
-|:---:|:---:|:---:|
+| ![Closed](images/case-closed.png) | ![Apart](images/case-exploded.png) |
+|:---:|:---:|
+| Closed | Apart |
+| ![ESP8266 build beside its case](images/case-esp8266.png) | ![ESP32-C3 build beside its case](images/case-esp32c3.png) |
+| ESP8266 build, turned over beside the base | ESP32-C3 build, turned over beside the base |
 
 The FreeCAD file [`espurna-v2-case.FCStd`](enclosure/espurna-v2-case.FCStd) is the design file. STEP and STL are exported from it. The same case fits both controllers.
 
@@ -149,11 +190,13 @@ The FreeCAD file [`espurna-v2-case.FCStd`](enclosure/espurna-v2-case.FCStd) is t
 |---|---|
 | Schematic rules in KiCad | 0 errors, 0 warnings |
 | Board rules in KiCad, board compared with schematic | 0 errors, 0 warnings, nothing unconnected |
+| Circuit of each build compared with the full project | Same parts and connections, minus the parts left off |
 | Pin tables typed from the data sheets against the board | 118 pins, 0 differences |
 | Separate connection check on the finished copper | 38 nets, each in one piece |
 | Mains to low voltage, through air | 3.3 mm or more |
 | Mains to low voltage, over the surface | 4.0 mm or more, with slots under C1, C2, U2 and the relay |
 | Between mains conductors of different polarity | 2.5 mm or more |
+| ESP32-C3 module to the nearest part or solder pad outside it | 0.4 mm or more beside it. Under it, tape is needed |
 | Case against both board models | Nothing touches |
 
 These distances suit basic insulation at 230 V. They are not a certificate, and the board has not been assessed against any standard.
@@ -165,7 +208,7 @@ Three part numbers deserve a look before ordering: **C1 and C2** must be class Y
 | Folder | Contents |
 |---|---|
 | `kicad/` | KiCad 10 project, with its own symbols, footprints and 3D parts |
-| `fab/` | Gerbers, parts list, positions, schematic, assembly drawing, STEP for both controllers |
+| `fab/` | Gerbers, parts list, positions, schematics (both builds together and one each), assembly drawing, STEP for both controllers |
 | `enclosure/` | FreeCAD design, STEP and STL |
 | `docs/` | The voltage sensor simulation |
 
@@ -173,4 +216,4 @@ Board to order: 2 layers, 1.6 mm, smallest track and gap 0.2 mm, smallest hole 0
 
 ## Credit and licence
 
-Based on the ESPurna-H by Xose Pérez ([tinkerman.cat](https://tinkerman.cat)). Licensed like the original, [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/). See the [main README](../../README.md) for the licence and the disclaimer, which apply here too.
+Based on the ESPurna-H by Xose Pérez ([tinkerman.cat](https://tinkerman.cat)). Licensed like the original, [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/). The ESP32-C3 3D model is under the MIT licence, [included beside it](kicad/libs/3d/ESP32-C3-SuperMini.LICENSE.txt). See the [main README](../../README.md) for the licence and the disclaimer, which apply here too.

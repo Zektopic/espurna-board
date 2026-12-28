@@ -5723,7 +5723,7 @@
 		)
 		(uuid "0f451f37-2faa-51dc-96bc-a237eba504e7")
 	)
-	(text "GPIO3 and GPIO4 are on ADC1. Use the 2.5 dB range (0 to 1.05 V).\nThe module takes 3.3 V from U3 on its 3V3 pin. Its 5V pin stays open, so a USB plug can not feed the relay side.\nUSB only on the bench, with the mains terminal empty. Upload over Wi-Fi once it is installed."
+	(text "GPIO3 and GPIO4 are on ADC1. Use the 2.5 dB range (0 to 1.05 V).\nThe module takes 3.3 V from U3 on its 3V3 pin. Its 5V pin stays open, so a USB plug can not feed the relay side.\nUSB only on the bench, with the mains terminal empty. Upload over Wi-Fi once it is installed.\nTape over the bare ESP-12F pads first: the legs of the USB socket would touch them."
 		(exclude_from_sim no)
 		(at 271.78 180.34 0)
 		(effects
